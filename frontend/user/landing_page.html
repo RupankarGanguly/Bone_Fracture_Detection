@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FractureVision 3D — Access Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="topmark">
+    <span class="dot"></span>
+    FRACTUREVISION 3D
+  </div>
+
+
+  <!-- ===================== LANDING PAGE ===================== -->
+
+  <main class="view active">
+
+    <div class="eyebrow">
+      Step 01 — Identify
+    </div>
+
+    <h1>
+      Access the<br>
+      fracture model
+    </h1>
+
+    <p class="sub">
+      Sign in to work with the AI-enabled 3D fracture assessment system.
+      Clinicians and researchers use the User side; system administrators
+      go straight to the console.
+    </p>
+
+
+    <div class="role-grid">
+
+      <!-- USER -->
+
+      <button
+        class="role-card"
+        id="card-user"
+        onclick="selectRole('user', this)"
+      >
+
+        <span class="scan"></span>
+
+        <span class="tag">
+          Access A
+        </span>
+
+        <h3>
+          User
+        </h3>
+
+        <p>
+          For clinicians and researchers signing in with an employee ID,
+          or registering for the first time.
+        </p>
+
+        <span class="go">
+          Enter as user →
+        </span>
+
+      </button>
+
+
+      <!-- ADMIN -->
+
+      <button
+        class="role-card"
+        id="card-admin"
+        onclick="selectRole('admin', this)"
+      >
+
+        <span class="scan"></span>
+
+        <span class="tag">
+          Access B
+        </span>
+
+        <h3>
+          Admin
+        </h3>
+
+        <p>
+          For system administrators managing the fracture assessment
+          platform.
+        </p>
+
+        <span class="go">
+          Enter as admin →
+        </span>
+
+      </button>
+
+    </div>
+
+  </main>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>

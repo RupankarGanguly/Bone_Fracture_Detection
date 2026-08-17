@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FractureVision 3D — User Access</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="topmark">
+    <span class="dot"></span>
+    FRACTUREVISION 3D
+  </div>
+
+
+  <!-- ===================== USER ACCESS CHOICE ===================== -->
+
+  <section
+    id="view-user-choice"
+    class="view active"
+  >
+
+    <button
+      class="back"
+      onclick="goToLanding()"
+    >
+      &larr; Back to gate
+    </button>
+
+    <div class="eyebrow">
+      Step 02 — User access
+    </div>
+
+    <h1>
+      Register or<br>
+      sign in?
+    </h1>
+
+    <p class="sub">
+      First time here? Register your details.
+      Already have an employee ID on file?
+      Go straight to login.
+    </p>
+
+
+    <div class="choice-row">
+
+      <button
+        class="btn primary"
+        onclick="showUserView('view-register')"
+      >
+        Register first
+      </button>
+
+      <button
+        class="btn"
+        onclick="showUserView('view-login')"
+      >
+        Log in
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================== REGISTER ===================== -->
+
+  <section
+    id="view-register"
+    class="view"
+  >
+
+    <button
+      class="back"
+      onclick="showUserView('view-user-choice')"
+    >
+      &larr; Back
+    </button>
+
+    <div class="eyebrow">
+      Registration
+    </div>
+
+    <h1>
+      Create your pass
+    </h1>
+
+    <p class="sub">
+      Fill in all four fields below. This is stored only in your browser
+      (no server), so it will persist here for future logins.
+    </p>
+
+
+    <div class="panel">
+
+      <div
+        class="msg"
+        id="register-msg"
+      ></div>
+
+
+      <form
+        id="register-form"
+        novalidate
+      >
+
+        <div class="field">
+
+          <label for="reg-username">
+            Username
+          </label>
+
+          <input
+            type="text"
+            id="reg-username"
+            autocomplete="username"
+            required
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="reg-email">
+            Email
+          </label>
+
+          <input
+            type="email"
+            id="reg-email"
+            autocomplete="email"
+            required
+          >
+
+        </div>
+
+
+        <div class="field id-field">
+
+          <label for="reg-empid">
+            Employee ID
+          </label>
+
+          <input
+            type="text"
+            id="reg-empid"
+            placeholder="e.g. EMP-0042"
+            required
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="reg-password">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="reg-password"
+            autocomplete="new-password"
+            required
+          >
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="btn primary block"
+        >
+          Register
+        </button>
+
+      </form>
+
+
+      <div class="switch-line">
+
+        Already registered?
+
+        <button
+          onclick="showUserView('view-login')"
+        >
+          Log in instead
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================== LOGIN ===================== -->
+
+  <section
+    id="view-login"
+    class="view"
+  >
+
+    <button
+      class="back"
+      onclick="showUserView('view-user-choice')"
+    >
+      &larr; Back
+    </button>
+
+    <div class="eyebrow">
+      Login
+    </div>
+
+    <h1>
+      Swipe your ID
+    </h1>
+
+    <p class="sub">
+      Only your employee ID and password are checked here.
+    </p>
+
+
+    <div class="panel">
+
+      <div
+        class="msg"
+        id="login-msg"
+      ></div>
+
+
+      <form
+        id="login-form"
+        novalidate
+      >
+
+        <div class="field id-field">
+
+          <label for="log-empid">
+            Employee ID
+          </label>
+
+          <input
+            type="text"
+            id="log-empid"
+            placeholder="e.g. EMP-0042"
+            required
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="log-password">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="log-password"
+            autocomplete="current-password"
+            required
+          >
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="btn primary block"
+        >
+          Log in
+        </button>
+
+      </form>
+
+
+      <div class="switch-line">
+
+        No pass yet?
+
+        <button
+          onclick="showUserView('view-register')"
+        >
+          Register first
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================== WELCOME ===================== -->
+
+  <section
+    id="view-welcome"
+    class="view"
+  >
+
+    <div class="eyebrow">
+      Access granted
+    </div>
+
+    <h1>
+      Welcome back<span id="welcome-name"></span>
+    </h1>
+
+    <p class="sub">
+      You're through the gate.
+    </p>
+
+
+    <div
+      class="badge-id"
+      id="welcome-id"
+    ></div>
+
+
+    <br>
+    <br>
+
+
+    <button
+      class="btn ghost"
+      onclick="logout()"
+    >
+      &larr; Sign out
+    </button>
+
+  </section>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
